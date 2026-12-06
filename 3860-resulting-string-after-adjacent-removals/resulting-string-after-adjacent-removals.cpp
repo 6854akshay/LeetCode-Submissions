@@ -3,21 +3,21 @@ class Solution
     public:
         string resultingString(string s)
         {
-            int diff;
-            string ans;
-            for (auto i : s)
+            int top = 0, diff;
+            for (char c : s)
             {
-                if (!ans.empty())
+                if (top > 0)
                 {
-                    diff = abs(i - ans.back());
+                    diff = abs(c - s[top - 1]);
                     if (diff == 1 || diff == 25)
                     {
-                        ans.pop_back();
+                        --top;
                         continue;
                     }
                 }
-                ans.push_back(i);
+                s[top++] = c;
             }
-            return ans;
+            s.resize(top);
+            return s;
         }
 };
