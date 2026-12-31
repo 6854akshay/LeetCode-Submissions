@@ -3,18 +3,8 @@ class Solution
     public:
         int findCenter(vector<vector<int>>& edges)
         {
-            unordered_map<int, int> freq;
-            int n = edges.size();
-            for (auto i : edges)
-            {
-                freq[i[0]]++;
-                freq[i[1]]++;
-            }
-            for (auto i : freq)
-            {
-                if (i.second == n)
-                    return i.first;
-            }
-            return -1;
+            if (edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1])
+                return edges[0][0];
+            return edges[0][1];
         }
 };
